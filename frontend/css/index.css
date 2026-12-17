@@ -1,0 +1,570 @@
+/* Hallmark · shape: Bento Grid · genre: editorial · theme: Coral (deal 1/3, seed hardware-product-showcase-b2b-1b63·8d451ec1·2026-12-17·r0) · redesign: full
+ * hero: Corridor · nav: masthead · footer: mast · imagery: the product · signature: cotton stationery product sheets on a lit felt desk
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, kept product card density crisp without invented metrics */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --font-display: "General Sans", "Noto Sans TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Masthead Navigation */
+.masthead {
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  position: relative;
+  z-index: var(--z-sticky-nav);
+}
+
+.masthead__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 72px;
+  padding-block: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.masthead__brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  text-decoration: none;
+  font-weight: var(--display-weight);
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+}
+
+.masthead__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.masthead__link {
+  position: relative;
+  padding-block: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.masthead__link:hover {
+  color: var(--color-ink);
+}
+
+.masthead__link.active {
+  color: var(--color-ink);
+  box-shadow: inset 0 -2px 0 var(--color-accent-2);
+}
+
+.user-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.user-panel input {
+  width: 96px;
+  min-height: 36px;
+  padding: 0 var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: var(--color-cotton);
+  color: var(--color-print);
+  font-size: var(--text-sm);
+}
+
+.user-panel input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.user-panel button {
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.user-panel button:hover {
+  background: var(--color-paper-2);
+  border-color: var(--color-ink-2);
+}
+
+.user-panel button:active {
+  background: var(--color-paper-3);
+}
+
+/* Letterpress Controls (Coral Material) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-stock);
+  font-weight: 500;
+  font-size: var(--text-md);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.btn--card {
+  background: transparent;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-ink);
+}
+
+.btn--card:hover {
+  background: var(--color-paper-2);
+  border-color: var(--color-ink-2);
+}
+
+.btn--ink {
+  background: var(--color-board);
+  color: var(--color-board-type);
+  text-shadow: 0 -0.75px 0 var(--color-ink);
+  box-shadow: var(--cast-stock);
+}
+
+.btn--ink:hover {
+  transform: translateY(-1px);
+  background: var(--color-ink-2);
+  box-shadow: var(--cast-stock-lift);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Hero: Felt Desk + Corridor + Cotton Showcase */
+.hero-desk {
+  background-color: var(--color-desk);
+  background-image: radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%), var(--tex-desk);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding-block: clamp(var(--space-xl), 6vw, var(--space-3xl));
+}
+
+.hero-desk__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.hero-desk__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.hero-desk__copy h1 {
+  max-width: 14ch;
+  line-height: 1.06;
+  color: var(--color-ink);
+}
+
+.hero-desk__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.hero-sheet {
+  background-color: var(--color-cotton);
+  background-image: linear-gradient(100deg, var(--color-cotton), transparent 45%), var(--tex-cotton);
+  color: var(--color-print);
+  border-radius: var(--radius-stock);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.hero-sheet__frame {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.hero-sheet__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(0.98) sepia(0.05);
+}
+
+.hero-sheet__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.hero-sheet__title {
+  font-size: var(--text-title);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+
+.fig {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-sheet__price {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--color-paid);
+}
+
+/* Catalog Section */
+.catalog-section {
+  padding-block: var(--section-gap-s);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--gap-columns);
+  align-items: end;
+  margin-bottom: var(--space-xl);
+}
+
+.section-head h2 {
+  max-width: 16ch;
+}
+
+.section-head .lead {
+  color: var(--color-ink-2);
+  justify-self: end;
+}
+
+/* Tactile Filter Bar (Grooved Cotton Stationery) */
+.filter-bar {
+  background: var(--color-paper-2);
+  box-shadow: var(--press-groove);
+  border-radius: var(--radius-stock);
+  padding: var(--space-md);
+  margin-bottom: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.filter-field select,
+.filter-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-input);
+  background: var(--color-cotton);
+  color: var(--color-print);
+  font-size: var(--text-md);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.filter-field select:focus-visible,
+.filter-field input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-focus);
+}
+
+/* Product Grid (Bento / Cotton Stationery Cards) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+}
+
+.product-card {
+  background-color: var(--color-cotton);
+  background-image: linear-gradient(100deg, var(--color-cotton), transparent 45%), var(--tex-cotton);
+  color: var(--color-print);
+  border-radius: var(--radius-stock);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+  transition: box-shadow var(--dur-short) var(--ease-out);
+}
+
+.product-card:hover {
+  box-shadow: var(--edge-stock), var(--cast-stock-lift);
+}
+
+.product-card__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(0.98) sepia(0.06);
+}
+
+.product-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.product-card__id {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-card__category {
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  color: var(--color-ink-2);
+}
+
+.product-card h3 {
+  margin: 0;
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.product-card__specs {
+  color: var(--color-ink-2);
+  font-size: var(--text-md);
+  flex-grow: 1;
+}
+
+.product-card__foot {
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.price-text {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--color-paid);
+}
+
+.product-card__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+
+.product-card__actions .btn {
+  width: 100%;
+  padding-inline: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.product-card__link {
+  display: block;
+  text-decoration: none;
+}
+
+/* Draft Inquiry Band (Coral Board Surface) */
+.draft-band {
+  background: var(--color-board);
+  color: var(--color-board-type);
+  padding-block: var(--section-gap-s);
+}
+
+.draft-band__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.draft-band__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.draft-band__info h2 {
+  color: var(--color-board-type);
+}
+
+.draft-band__info .lead {
+  color: var(--color-paper-3);
+}
+
+.draft-sheet {
+  background-color: var(--color-cotton);
+  background-image: var(--tex-cotton);
+  color: var(--color-print);
+  border-radius: var(--radius-stock);
+  padding: var(--space-lg);
+  box-shadow: 0 12px 28px -8px oklch(var(--deep) / 0.45);
+}
+
+.draft-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.draft-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-md);
+}
+
+.draft-list li:last-child {
+  border-bottom: 0;
+}
+
+.draft-list li.muted {
+  color: var(--color-muted);
+}
+
+/* Mast Footer */
+.mast-footer {
+  background: var(--color-paper);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-block: var(--space-2xl);
+}
+
+.mast-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.mast-footer__title {
+  font-size: var(--text-title);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+
+.mast-footer__links {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.mast-footer__links a {
+  text-decoration: none;
+}
+
+.mast-footer__links a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-2);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 60rem) {
+  .hero-desk__grid,
+  .section-head,
+  .draft-band__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .section-head .lead {
+    justify-self: start;
+  }
+
+  .filter-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-card__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

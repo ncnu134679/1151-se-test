@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aero 新品展示平台，提供輸入裝置、簡報配件、儲存裝置、音訊裝置與電腦主機的規格篩選與企業採購詢價服務。" />
+  <title>Aero 新品展示平台</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a href="/index.html" class="masthead__brand">Aero 新品展示平台</a>
+      <nav class="masthead__nav" aria-label="主要導覽">
+        <a href="/index.html" class="masthead__link active">產品展示</a>
+        <a href="/inquiry.html" class="masthead__link">客戶詢價</a>
+        <a href="/admin.html" class="masthead__link">後台管理</a>
+      </nav>
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-desk" aria-labelledby="hero-title">
+      <div class="container hero-desk__grid">
+        <div class="hero-desk__copy">
+          <h1 id="hero-title">Aero 商務硬體與周邊系列</h1>
+          <p class="lead">專為會議簡報、行動辦公與專注工作打造，即時篩選全系列規格並建立企業詢價清單。</p>
+          <div class="hero-desk__actions">
+            <a href="#catalog" class="btn btn--ink">瀏覽新品規格</a>
+            <a href="/inquiry.html" class="btn btn--card">前往客戶詢價</a>
+          </div>
+        </div>
+
+        <article class="hero-sheet" aria-label="主打商務機型">
+          <div class="hero-sheet__frame">
+            <img src="/assets/images/aero-laptop.webp" alt="Aero 極輕薄商務筆電" width="800" height="500" fetchpriority="high" />
+          </div>
+          <div class="hero-sheet__meta">
+            <div>
+              <div class="hero-sheet__title">極輕薄商務筆電</div>
+              <div class="fig">P401</div>
+            </div>
+            <div class="hero-sheet__price fig">NT$ 32,900</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="catalog-title">Aero 新品規格與篩選</h2>
+          <p class="lead">依裝置分類或關鍵字檢索目前上架的硬體規格，直接加入詢價暫存清單。</p>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="產品篩選">
+          <label class="filter-field" for="category-select">
+            <span>分類</span>
+            <select id="category-select">
+              <option value="全部">全部</option>
+              <option value="輸入裝置">輸入裝置</option>
+              <option value="簡報配件">簡報配件</option>
+              <option value="儲存裝置">儲存裝置</option>
+              <option value="音訊裝置">音訊裝置</option>
+              <option value="電腦主機">電腦主機</option>
+            </select>
+          </label>
+          <label class="filter-field" for="keyword-input">
+            <span>關鍵字</span>
+            <input type="text" id="keyword-input" placeholder="輸入產品名稱或規格…" />
+          </label>
+          <button type="button" id="btn-search" class="btn btn--ink">篩選</button>
+        </div>
+
+        <div id="product-grid" class="product-grid" aria-live="polite">載入中…</div>
+      </div>
+    </section>
+
+    <section id="draft-section" class="draft-band" aria-labelledby="draft-title">
+      <div class="container draft-band__grid">
+        <div class="draft-band__info">
+          <h2 id="draft-title">詢價暫存清單</h2>
+          <p class="lead">將感興趣的 Aero 硬體項目加入清單，方便彙整採購品項與預估預算。</p>
+          <div>
+            <a href="/inquiry.html" class="btn btn--card">填寫客戶詢價單</a>
+          </div>
+        </div>
+        <div class="draft-sheet">
+          <ul id="draft-list" class="draft-list">
+            <li class="muted">尚未加入任何產品</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mast-footer">
+    <div class="container mast-footer__inner">
+      <div class="mast-footer__title">Aero 新品展示平台</div>
+      <nav class="mast-footer__links" aria-label="頁尾導覽">
+        <a href="/index.html">產品展示</a>
+        <a href="/inquiry.html">客戶詢價</a>
+        <a href="/admin.html">後台管理</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>
